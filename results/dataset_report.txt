@@ -1,0 +1,98 @@
+============================================================================
+CUSTOMER CHURN PREDICTION - DATASET INFORMATION REPORT
+============================================================================
+Disclaimer: This dataset is synthetically generated using Python, Pandas,
+and NumPy with fixed random seed reproducibility for ML experimentation.
+
+1. DATASET OVERVIEW
+----------------------------------------------------------------------------
+Total Records      : 2000
+Total Columns      : 21
+Duplicate Records  : 0
+Total Missing Cells: 0
+
+2. COLUMN NAMES & DATA TYPES
+----------------------------------------------------------------------------
+ 1. customerID           | dtype: str        | missing: 0
+ 2. gender               | dtype: str        | missing: 0
+ 3. SeniorCitizen        | dtype: int64      | missing: 0
+ 4. Partner              | dtype: str        | missing: 0
+ 5. Dependents           | dtype: str        | missing: 0
+ 6. tenure               | dtype: int64      | missing: 0
+ 7. PhoneService         | dtype: str        | missing: 0
+ 8. MultipleLines        | dtype: str        | missing: 0
+ 9. InternetService      | dtype: str        | missing: 0
+10. OnlineSecurity       | dtype: str        | missing: 0
+11. OnlineBackup         | dtype: str        | missing: 0
+12. DeviceProtection     | dtype: str        | missing: 0
+13. TechSupport          | dtype: str        | missing: 0
+14. StreamingTV          | dtype: str        | missing: 0
+15. StreamingMovies      | dtype: str        | missing: 0
+16. Contract             | dtype: str        | missing: 0
+17. PaperlessBilling     | dtype: str        | missing: 0
+18. PaymentMethod        | dtype: str        | missing: 0
+19. MonthlyCharges       | dtype: float64    | missing: 0
+20. TotalCharges         | dtype: float64    | missing: 0
+21. Churn                | dtype: str        | missing: 0
+
+3. MISSING VALUE COUNTS
+----------------------------------------------------------------------------
+customerID          0
+gender              0
+SeniorCitizen       0
+Partner             0
+Dependents          0
+tenure              0
+PhoneService        0
+MultipleLines       0
+InternetService     0
+OnlineSecurity      0
+OnlineBackup        0
+DeviceProtection    0
+TechSupport         0
+StreamingTV         0
+StreamingMovies     0
+Contract            0
+PaperlessBilling    0
+PaymentMethod       0
+MonthlyCharges      0
+TotalCharges        0
+Churn               0
+
+4. TARGET VARIABLE DISTRIBUTION (Churn)
+----------------------------------------------------------------------------
+Churn = Yes :  651 (32.55%)
+Churn = No  : 1349 (67.45%)
+
+5. NUMERICAL FEATURE SUMMARY
+----------------------------------------------------------------------------
+       SeniorCitizen   tenure  MonthlyCharges  TotalCharges
+count        2000.00  2000.00         2000.00       2000.00
+mean            0.16    30.53           65.84       2063.11
+std             0.36    21.49           28.82       1884.48
+min             0.00     1.00           18.25         18.25
+25%             0.00    12.00           41.66        631.79
+50%             0.00    23.00           68.84       1324.70
+75%             0.00    50.00           90.60       3247.62
+max             1.00    72.00          118.75       8954.27
+
+6. CATEGORICAL FEATURE SUMMARY
+----------------------------------------------------------------------------
+customerID: 2000 unique IDs (sample: CUST-0001 .. CUST-2000)
+gender: Male: 1018 (50.9%) | Female: 982 (49.1%)
+Partner: Yes: 1002 (50.1%) | No: 998 (49.9%)
+Dependents: No: 1432 (71.6%) | Yes: 568 (28.4%)
+PhoneService: Yes: 1789 (89.5%) | No: 211 (10.5%)
+MultipleLines: No: 1021 (51.0%) | Yes: 768 (38.4%) | No phone service: 211 (10.5%)
+InternetService: Fiber optic: 845 (42.2%) | DSL: 740 (37.0%) | No: 415 (20.8%)
+OnlineSecurity: No: 1051 (52.5%) | Yes: 534 (26.7%) | No internet service: 415 (20.8%)
+OnlineBackup: No: 864 (43.2%) | Yes: 721 (36.0%) | No internet service: 415 (20.8%)
+DeviceProtection: No: 936 (46.8%) | Yes: 649 (32.5%) | No internet service: 415 (20.8%)
+TechSupport: No: 1044 (52.2%) | Yes: 541 (27.1%) | No internet service: 415 (20.8%)
+StreamingTV: No: 851 (42.5%) | Yes: 734 (36.7%) | No internet service: 415 (20.8%)
+StreamingMovies: No: 832 (41.6%) | Yes: 753 (37.6%) | No internet service: 415 (20.8%)
+Contract: Month-to-month: 942 (47.1%) | One year: 534 (26.7%) | Two year: 524 (26.2%)
+PaperlessBilling: Yes: 1201 (60.1%) | No: 799 (40.0%)
+PaymentMethod: Electronic check: 604 (30.2%) | Bank transfer (automatic): 515 (25.8%) | Credit card (automatic): 482 (24.1%) | Mailed check: 399 (20.0%)
+Churn: No: 1349 (67.5%) | Yes: 651 (32.6%)
+============================================================================

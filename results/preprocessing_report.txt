@@ -1,0 +1,103 @@
+==============================================================================
+CUSTOMER CHURN PREDICTION - PREPROCESSING REPORT (PHASE 3)
+==============================================================================
+
+1. ORIGINAL DATASET DIMENSIONS & INSPECTION
+------------------------------------------------------------------------------
+Original Dimensions     : 2000 rows x 21 columns
+Total Missing Values    : 0
+Duplicate Records       : 0
+
+2. FEATURE SELECTION & REMOVED COLUMNS
+------------------------------------------------------------------------------
+Selected Model Features : 19 columns
+Feature List            : gender, SeniorCitizen, Partner, Dependents, tenure, PhoneService, MultipleLines, InternetService, OnlineSecurity, OnlineBackup, DeviceProtection, TechSupport, StreamingTV, StreamingMovies, Contract, PaperlessBilling, PaymentMethod, MonthlyCharges, TotalCharges
+
+Removed Columns & Reasons:
+- customerID    : Unique customer identifier; excluded to prevent overfitting/memorization.
+- Churn         : Target variable separated into binary y (No=0, Yes=1).
+
+3. FEATURE GROUPINGS
+------------------------------------------------------------------------------
+Numerical Features (4): SeniorCitizen, tenure, MonthlyCharges, TotalCharges
+Categorical Features (15): gender, Partner, Dependents, PhoneService, MultipleLines, InternetService, OnlineSecurity, OnlineBackup, DeviceProtection, TechSupport, StreamingTV, StreamingMovies, Contract, PaperlessBilling, PaymentMethod
+
+4. PREPROCESSING METHODS
+------------------------------------------------------------------------------
+Numerical Pipeline      : SimpleImputer(strategy='median') -> StandardScaler()
+Categorical Pipeline    : SimpleImputer(strategy='most_frequent') -> OneHotEncoder(handle_unknown='ignore')
+Pipeline Composition    : sklearn.compose.ColumnTransformer(remainder='drop')
+Serialization Format    : joblib -> models/preprocessor.pkl
+
+5. TRAIN-TEST SPLIT DIMENSIONS
+------------------------------------------------------------------------------
+Raw Training Features   : (1600, 19)
+Raw Testing Features    : (400, 19)
+Transformed Train Matrix: (1600, 45)
+Transformed Test Matrix : (400, 45)
+Transformed Feature Count: 45
+
+6. CLASS DISTRIBUTION BEFORE & AFTER SPLITTING (Churn)
+------------------------------------------------------------------------------
+Full Dataset (n=2000)   : No (0) = 1349 (67.45%) | Yes (1) =  651 (32.55%)
+Training Set (n=1600)   : No (0) = 1079 (67.44%) | Yes (1) =  521 (32.56%)
+Testing Set  (n= 400)   : No (0) =  270 (67.50%) | Yes (1) =  130 (32.50%)
+
+7. DATA LEAKAGE PREVENTION
+------------------------------------------------------------------------------
+The dataset is split using stratified sampling (80% train / 20% test, random_state=42)
+BEFORE fitting any preprocessing transformer. All statistical parameters — imputation
+medians/modes (SimpleImputer), feature means and standard deviations (StandardScaler),
+and categorical vocabularies (OneHotEncoder) — are learned exclusively via
+`preprocessor.fit_transform(X_train)` on the 1,600 training rows. The held-out 400
+testing rows are transformed strictly via `preprocessor.transform(X_test)`, ensuring
+zero leakage of test-set statistics into training.
+
+8. TRANSFORMED FEATURE NAMES
+------------------------------------------------------------------------------
+ 1. num__SeniorCitizen
+ 2. num__tenure
+ 3. num__MonthlyCharges
+ 4. num__TotalCharges
+ 5. cat__gender_Female
+ 6. cat__gender_Male
+ 7. cat__Partner_No
+ 8. cat__Partner_Yes
+ 9. cat__Dependents_No
+10. cat__Dependents_Yes
+11. cat__PhoneService_No
+12. cat__PhoneService_Yes
+13. cat__MultipleLines_No
+14. cat__MultipleLines_No phone service
+15. cat__MultipleLines_Yes
+16. cat__InternetService_DSL
+17. cat__InternetService_Fiber optic
+18. cat__InternetService_No
+19. cat__OnlineSecurity_No
+20. cat__OnlineSecurity_No internet service
+21. cat__OnlineSecurity_Yes
+22. cat__OnlineBackup_No
+23. cat__OnlineBackup_No internet service
+24. cat__OnlineBackup_Yes
+25. cat__DeviceProtection_No
+26. cat__DeviceProtection_No internet service
+27. cat__DeviceProtection_Yes
+28. cat__TechSupport_No
+29. cat__TechSupport_No internet service
+30. cat__TechSupport_Yes
+31. cat__StreamingTV_No
+32. cat__StreamingTV_No internet service
+33. cat__StreamingTV_Yes
+34. cat__StreamingMovies_No
+35. cat__StreamingMovies_No internet service
+36. cat__StreamingMovies_Yes
+37. cat__Contract_Month-to-month
+38. cat__Contract_One year
+39. cat__Contract_Two year
+40. cat__PaperlessBilling_No
+41. cat__PaperlessBilling_Yes
+42. cat__PaymentMethod_Bank transfer (automatic)
+43. cat__PaymentMethod_Credit card (automatic)
+44. cat__PaymentMethod_Electronic check
+45. cat__PaymentMethod_Mailed check
+==============================================================================

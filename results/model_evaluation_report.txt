@@ -1,0 +1,76 @@
+================================================================================
+CUSTOMER CHURN PREDICTION - MODEL EVALUATION REPORT (PHASE 4)
+================================================================================
+
+1. DATASET SPLIT & EVALUATION PROTOCOL
+--------------------------------------------------------------------------------
+Training Set Size      : 1600 rows x 19 raw features (80%)
+Holdout Test Set Size  : 400 rows x 19 raw features (20%)
+Split Strategy         : Stratified (stratify=y, random_state=42)
+Cross-Validation       : 5-Fold StratifiedKFold on training set only (shuffle=True, random_state=42)
+Leakage Control        : Full Pipeline (ColumnTransformer + Classifier) fit per CV fold & on X_train only.
+
+2. MODEL CONFIGURATIONS
+--------------------------------------------------------------------------------
+Logistic Regression    : LogisticRegression(class_weight='balanced', max_iter=1000, random_state=42)
+Random Forest          : RandomForestClassifier(class_weight='balanced', max_depth=10,
+                       min_samples_leaf=4, min_samples_split=10,
+                       n_estimators=200, n_jobs=-1, random_state=42)
+
+3. 5-FOLD CROSS-VALIDATION RESULTS (TRAINING SET)
+--------------------------------------------------------------------------------
+[Logistic Regression]
+  Accuracy    : 0.7819 (+/- 0.0184)
+  Precision   : 0.6320 (+/- 0.0275)
+  Recall      : 0.7946 (+/- 0.0161)
+  F1-score    : 0.7038 (+/- 0.0207)
+  ROC-AUC     : 0.8647 (+/- 0.0065)
+[Random Forest]
+  Accuracy    : 0.7838 (+/- 0.0168)
+  Precision   : 0.6421 (+/- 0.0265)
+  Recall      : 0.7620 (+/- 0.0207)
+  F1-score    : 0.6967 (+/- 0.0206)
+  ROC-AUC     : 0.8614 (+/- 0.0079)
+
+4. HOLDOUT TEST SET COMPARISON TABLE
+--------------------------------------------------------------------------------
+   Metric  Logistic Regression  Random Forest
+ Accuracy               0.8300         0.8250
+Precision               0.7067         0.7055
+   Recall               0.8154         0.7923
+ F1-score               0.7571         0.7464
+  ROC-AUC               0.9106         0.9018
+
+5. CONFUSION MATRICES (HOLDOUT TEST SET: [[TN, FP], [FN, TP]])
+--------------------------------------------------------------------------------
+Logistic Regression : TN=226, FP= 44, FN= 24, TP=106 | Matrix=[[226, 44], [24, 106]]
+Random Forest       : TN=227, FP= 43, FN= 27, TP=103 | Matrix=[[227, 43], [27, 103]]
+
+6. CLASSIFICATION REPORTS (HOLDOUT TEST SET)
+--------------------------------------------------------------------------------
+--- Logistic Regression ---
+precision    recall  f1-score   support
+
+No Churn (0)     0.9040    0.8370    0.8692       270
+   Churn (1)     0.7067    0.8154    0.7571       130
+
+    accuracy                         0.8300       400
+   macro avg     0.8053    0.8262    0.8132       400
+weighted avg     0.8399    0.8300    0.8328       400
+
+--- Random Forest ---
+precision    recall  f1-score   support
+
+No Churn (0)     0.8937    0.8407    0.8664       270
+   Churn (1)     0.7055    0.7923    0.7464       130
+
+    accuracy                         0.8250       400
+   macro avg     0.7996    0.8165    0.8064       400
+weighted avg     0.8325    0.8250    0.8274       400
+
+7. BEST MODEL SELECTION & REASONING
+--------------------------------------------------------------------------------
+Selected Model         : Logistic Regression
+Composite Scores       : Logistic Regression = 0.8195 | Random Forest = 0.8052
+Logistic Regression is selected as the best model (weighted churn-priority score: 0.8195 vs 0.8052 for Random Forest). On the untouched holdout set, Logistic Regression achieved Recall=0.8154 (106 churners detected, 24 missed vs 103 detected / 27 missed for Random Forest), F1-score=0.7571 (vs 0.7464), and ROC-AUC=0.9106 (vs 0.9018). Because missing an at-risk customer (false negative) is costlier than a proactive retention outreach, stronger Recall, F1-score, and probability ranking (ROC-AUC) make Logistic Regression the preferred production candidate.
+================================================================================

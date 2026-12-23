@@ -1,0 +1,30 @@
+==============================================================================
+TRAIN-TEST SPLIT & TRANSFORMATION SUMMARY
+==============================================================================
+Split Strategy     : Stratified (stratify=y)
+Test Ratio         : 0.20 (Train: 0.80)
+Random State       : 42
+
+DIMENSIONS
+------------------------------------------------------------------------------
+Total Records      : 2000
+X_train (raw)      : (1600, 19)
+X_test  (raw)      : (400, 19)
+X_train (processed): (1600, 45)
+X_test  (processed): (400, 45)
+y_train            : (1600,)
+y_test             : (400,)
+
+STRATIFIED TARGET DISTRIBUTION
+------------------------------------------------------------------------------
+Full Dataset : No=1349 (67.45%), Yes=651 (32.55%)
+Training Set : No=1079 (67.44%), Yes=521 (32.56%)
+Testing Set  : No=270 (67.50%), Yes=130 (32.50%)
+
+NUMERICAL SCALING VERIFICATION (TRAIN-ONLY FIT)
+------------------------------------------------------------------------------
+SeniorCitizen    | Train Mean: +0.000000, Std: 1.000000 | Test Mean: +0.012069, Std: 1.011329
+tenure           | Train Mean: -0.000000, Std: 1.000000 | Test Mean: +0.002876, Std: 1.041994
+MonthlyCharges   | Train Mean: -0.000000, Std: 1.000000 | Test Mean: -0.024402, Std: 1.009050
+TotalCharges     | Train Mean: +0.000000, Std: 1.000000 | Test Mean: -0.002677, Std: 1.013194
+==============================================================================
