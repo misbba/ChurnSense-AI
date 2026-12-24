@@ -11,6 +11,7 @@ Interactive Streamlit application for Phase 5:
 
 from __future__ import annotations
 
+import base64
 import sys
 from pathlib import Path
 from typing import Any
@@ -59,10 +60,14 @@ PALETTE = {
 MODELS_DIR = PROJECT_ROOT / "models"
 RESULTS_DIR = PROJECT_ROOT / "results"
 CHARTS_DIR = RESULTS_DIR / "charts"
+ASSETS_DIR = PROJECT_ROOT / "assets"
+FULL_LOGO_PATH = ASSETS_DIR / "churnsense_full_logo.png"
+ICON_LOGO_PATH = ASSETS_DIR / "churnsense_icon.png"
+FAVICON_PATH = ASSETS_DIR / "favicon.png"
 
 st.set_page_config(
     page_title="ChurnSense AI | Customer Churn Analytics",
-    page_icon="◆",
+    page_icon=str(FAVICON_PATH) if FAVICON_PATH.is_file() else "◆",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -116,13 +121,57 @@ def inject_royal_luxe_css() -> None:
             letter-spacing: -0.01em;
         }}
         .hero-banner {{
+            display: flex;
+            align-items: center;
+            gap: 1.35rem;
             background: linear-gradient(135deg, {PALETTE["deep_burgundy"]} 0%, {PALETTE["wine"]} 100%);
             color: {PALETTE["warm_ivory"]};
-            padding: 1.6rem 2rem;
+            padding: 1.4rem 1.85rem;
             border-radius: 14px;
             border-left: 5px solid {PALETTE["champagne_gold"]};
             box-shadow: 0 8px 22px rgba(53, 21, 37, 0.14);
             margin-bottom: 1.4rem;
+        }}
+        .hero-icon-box {{
+            flex-shrink: 0;
+            width: 86px;
+            height: 86px;
+            background-color: {PALETTE["warm_ivory"]};
+            border: 2px solid {PALETTE["champagne_gold"]};
+            border-radius: 14px;
+            padding: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+        }}
+        .hero-icon-box img {{
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }}
+        .hero-text {{
+            flex: 1;
+            min-width: 0;
+        }}
+        .sidebar-logo-card {{
+            background-color: {PALETTE["warm_ivory"]};
+            border: 1.5px solid {PALETTE["champagne_gold"]};
+            border-radius: 14px;
+            padding: 0.85rem 0.95rem;
+            margin-bottom: 1.15rem;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }}
+        .sidebar-logo-card img {{
+            display: block;
+            width: 100%;
+            max-width: 215px;
+            height: auto;
+            object-fit: contain;
         }}
         .hero-banner h1 {{
             color: {PALETTE["warm_ivory"]};
@@ -164,7 +213,10 @@ def inject_royal_luxe_css() -> None:
             font-size: 1.85rem;
             font-weight: 700;
             color: {PALETTE["deep_burgundy"]};
-            font-family: "Georgia", serif;
+            font-family: "Segoe UI", "Inter", Arial, sans-serif;
+            font-variant-numeric: lining-nums tabular-nums;
+            font-feature-settings: "lnum" 1, "tnum" 1;
+            vertical-align: baseline;
             line-height: 1.15;
         }}
         .kpi-sub {{
@@ -212,6 +264,18 @@ def inject_royal_luxe_css() -> None:
             background-color: {PALETTE["wine"]};
             color: {PALETTE["warm_ivory"]};
             border-color: {PALETTE["champagne_gold"]};
+        }}
+        @media (max-width: 640px) {{
+            .hero-banner {{
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.9rem;
+                padding: 1.15rem 1.25rem;
+            }}
+            .hero-icon-box {{
+                width: 68px;
+                height: 68px;
+            }}
         }}
         </style>
         """,
@@ -316,6 +380,12 @@ def get_holdout_evaluation_details() -> dict[str, Any]:
     return details
 
 
+@st.cache_data(show_spinner=False)
+def _load_image_base64(image_path: str) -> str:
+    """Read an image file and return its base64-encoded payload."""
+    return base64.b64encode(Path(image_path).read_bytes()).decode("ascii")
+
+
 def render_kpi_card(label: str, value: str, subtitle: str) -> None:
     """Render a styled Royal Luxe KPI card."""
     st.markdown(
@@ -331,13 +401,24 @@ def render_kpi_card(label: str, value: str, subtitle: str) -> None:
 
 
 def render_hero(tag: str, title: str, subtitle: str) -> None:
-    """Render a Deep Burgundy & Champagne Gold header banner."""
+    """Render the Royal Luxe hero banner with the symbol-only icon on the left."""
+    icon_html = ""
+    if ICON_LOGO_PATH.is_file():
+        icon_b64 = _load_image_base64(str(ICON_LOGO_PATH))
+        icon_html = (
+            f'<div class="hero-icon-box">'
+            f'<img src="data:image/png;base64,{icon_b64}" alt="ChurnSense AI Symbol" />'
+            f"</div>"
+        )
     st.markdown(
         f"""
         <div class="hero-banner">
-            <div class="hero-tag">{tag}</div>
-            <h1>{title}</h1>
-            <p>{subtitle}</p>
+            {icon_html}
+            <div class="hero-text">
+                <div class="hero-tag">{tag}</div>
+                <h1>{title}</h1>
+                <p>{subtitle}</p>
+            </div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -385,7 +466,7 @@ def render_overview_page(df: pd.DataFrame) -> None:
             y="Customers",
             color="Churn",
             text=counts_df.apply(
-                lambda r: f"{int(r['Customers']):,} ({r['Share']:.1f}%)", axis=1
+                lambda r: f"{int(r['Customers']):,} ({r['Share']:.2f}%)", axis=1
             ),
             color_discrete_map={
                 "No": PALETTE["wine"],
@@ -410,6 +491,7 @@ def render_overview_page(df: pd.DataFrame) -> None:
                         line=dict(color=PALETTE["warm_ivory"], width=2.5),
                     ),
                     textinfo="percent",
+                    texttemplate="%{percent:.2%}",
                     textposition="inside",
                     textfont=dict(color=PALETTE["warm_ivory"], size=13),
                 )
@@ -971,22 +1053,16 @@ def main() -> None:
     inject_royal_luxe_css()
 
     with st.sidebar:
-        st.markdown(
-            f"""
-            <div style="padding: 0.4rem 0 0.8rem 0; border-bottom: 1px solid {PALETTE['champagne_gold']}; margin-bottom: 1rem;">
-                <div style="color:{PALETTE['champagne_gold']}; font-size:0.75rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase;">
-                    Royal Luxe Analytics
+        if FULL_LOGO_PATH.is_file():
+            full_b64 = _load_image_base64(str(FULL_LOGO_PATH))
+            st.markdown(
+                f"""
+                <div class="sidebar-logo-card">
+                    <img src="data:image/png;base64,{full_b64}" alt="ChurnSense AI Full Logo" />
                 </div>
-                <div style="font-family:Georgia, serif; font-size:1.55rem; font-weight:700; color:{PALETTE['warm_ivory']}; margin-top:0.2rem;">
-                    ChurnSense AI
-                </div>
-                <div style="font-size:0.82rem; color:{PALETTE['soft_beige']}; margin-top:0.15rem;">
-                    Customer Churn Intelligence
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+                """,
+                unsafe_allow_html=True,
+            )
 
         page = st.radio(
             "Navigation",

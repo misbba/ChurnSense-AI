@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/churnsense_full_logo.png" alt="ChurnSense AI Logo" width="380" />
+</p>
+
 # ChurnSense AI – Customer Churn Prediction Using Machine Learning
 
 **Skillinf Internship Final Project**
@@ -57,6 +61,7 @@ All dashboard components and visual charts adhere strictly to the **Royal Luxe A
 
 ```text
 customer-churn-prediction/
+├── assets/             # Brand logos and favicon (`churnsense_full_logo.png`, `churnsense_icon.png`, `favicon.png`)
 ├── data/               # Raw and processed datasets (Phase 2)
 ├── notebooks/          # Exploratory data analysis & prototyping notebooks
 ├── src/                # Modular ML pipeline source code
@@ -175,15 +180,24 @@ python -m pytest -v
 
 ---
 
-## Dashboard Screenshots
+## Application Screenshots
 
-All UI screenshots are stored in `screenshots/`:
+All five final dashboard screenshots are stored in `screenshots/`:
 
-- `screenshots/01_overview.png` — Executive Overview KPIs & Churn Split
-- `screenshots/02_prediction_result.png` — Customer Churn Prediction, Probability Gauge & Retention Recommendation
-- `screenshots/03_customer_analytics.png` — Interactive Customer Segment Analytics
-- `screenshots/04_model_performance.png` — Logistic Regression vs. Random Forest Evaluation & Curves
-- `screenshots/05_project_information.png` — Project Methodology & Synthetic Data Governance
+### 1. Overview
+![ChurnSense AI Overview](screenshots/01_overview.png)
+
+### 2. Customer Churn Prediction
+![ChurnSense AI Customer Churn Prediction](screenshots/02_customer_churn_prediction.png)
+
+### 3. Customer Analytics
+![ChurnSense AI Customer Analytics](screenshots/03_customer_analytics.png)
+
+### 4. Model Performance
+![ChurnSense AI Model Performance](screenshots/04_model_performance.png)
+
+### 5. Project Information
+![ChurnSense AI Project Information](screenshots/05_project_information.png)
 
 ---
 
@@ -194,4 +208,5 @@ All UI screenshots are stored in `screenshots/`:
 - **Phase 3 – Data Preprocessing:** Complete (leak-free `ColumnTransformer` pipeline serialized to `models/preprocessor.pkl`).
 - **Phase 4 – Model Development & Training:** Complete (Logistic Regression selected as `models/best_model.pkl` with ROC-AUC `0.9106`, Recall `0.8154`).
 - **Phase 5 – Prediction Interface & Streamlit Dashboard:** Complete (interactive 5-page Royal Luxe Analytics dashboard, prediction validation suite, and screenshots).
-- **Phase 6+:** Pending approval.
+- **Phase 6 – ChurnSense AI Logo Integration:** Complete (two-sided header with full logo on left and symbol-only icon on right, symbol-only favicon, and README branding).
+- **Phase 7+:** Pending approval.
