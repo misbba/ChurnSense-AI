@@ -479,7 +479,3 @@ python -m pytest -v
 **ChurnSense AI** demonstrates an end-to-end, testable, and deployment-ready machine learning solution for telecom customer churn prediction. By combining leak-free preprocessing, interpretable Logistic Regression scoring (`0.9106` ROC-AUC, `81.54%` Recall), automated `pytest` validation, and a cohesive **Royal Luxe Analytics** Streamlit dashboard, the project turns raw customer attributes into clear retention risk intelligence.
 
 ---
-
-## Author
-
-- **GitHub:** [https://github.com/misbba](https://github.com/misbba)
