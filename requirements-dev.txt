@@ -1,0 +1,10 @@
+-r requirements.txt
+
+# Offline Data Generation, Model Training & Charting
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# Interactive Exploration & Testing
+jupyter==1.1.1
+notebook==7.7.0
+pytest==9.1.1
