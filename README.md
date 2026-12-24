@@ -1,8 +1,8 @@
-# Customer Churn Prediction Using Machine Learning
+# ChurnSense AI – Customer Churn Prediction Using Machine Learning
 
 **Skillinf Internship Final Project**
 
-An intermediate-level, end-to-end machine learning application designed to predict customer churn, estimate churn probabilities, classify customer retention risk, and deliver interactive analytics through a luxury-themed Streamlit dashboard.
+An intermediate-level, end-to-end machine learning application designed to predict customer churn, estimate calibrated churn probabilities, classify customer retention risk, and deliver interactive analytics through a luxury-themed **Royal Luxe Analytics** Streamlit dashboard.
 
 ---
 
@@ -16,14 +16,24 @@ An intermediate-level, end-to-end machine learning application designed to predi
 
 ---
 
+## Key Features
+
+- **Executive Overview:** Live KPI summary (total, churned, retained customers, churn rate), Plotly churn distribution & split charts, and automated business insights.
+- **Interactive Churn Prediction:** 19-feature customer input form with strict schema validation, live inference via `models/best_model.pkl` (Logistic Regression), probability percentage & risk gauge, Low/Medium/High risk tiering, and tailored retention recommendations.
+- **Customer Analytics:** Multi-dimensional filtering across contract type, internet service, payment method, and tenure with interactive Plotly visualizations.
+- **Model Performance Comparison:** Holdout & 5-fold cross-validation metrics comparing Logistic Regression and Random Forest across Accuracy, Precision, Recall, F1-score, and ROC-AUC, with ROC/PR curves and confusion matrices.
+
+---
+
 ## Technology Stack
 
 - **Language:** Python 3 (verified on Python 3.13.5)
 - **Data Processing:** Pandas, NumPy
 - **Machine Learning:** Scikit-learn, Joblib
-- **Visualization:** Matplotlib, Seaborn
+- **Visualization:** Plotly, Matplotlib, Seaborn
 - **Dashboard:** Streamlit
 - **Notebooks:** Jupyter Notebook
+- **Testing:** Pytest
 - **Version Control:** Git & GitHub
 
 ---
@@ -59,7 +69,7 @@ customer-churn-prediction/
 │   └── charts/         # Saved evaluation and EDA visualizations
 ├── tests/              # Unit and integration tests
 ├── screenshots/        # Application UI screenshots
-├── app.py              # Streamlit dashboard entry point (planned)
+├── app.py              # Streamlit dashboard entry point (Royal Luxe Analytics)
 ├── requirements.txt    # Python dependencies
 ├── README.md           # Project documentation
 └── .gitignore          # Git exclusion rules
@@ -73,7 +83,7 @@ customer-churn-prediction/
 2. **`src/preprocess.py`**: Handles data cleaning, feature engineering, encoding, scaling, train/test splitting, and preprocessing pipeline persistence.
 3. **`src/train_model.py`**: Trains and evaluates multiple classification models, compares metrics (Accuracy, Precision, Recall, F1, ROC-AUC), saves comparison charts to `results/charts/`, and exports the best model to `models/`.
 4. **`src/predict.py`**: Loads saved preprocessing and model artifacts to perform single or batch churn prediction, probability estimation, and risk-tier classification.
-5. **`app.py`**: Planned Streamlit web interface styled with the Royal Luxe Analytics design system.
+5. **`app.py`**: Interactive Streamlit web dashboard styled with the Royal Luxe Analytics design system.
 
 ---
 
@@ -142,8 +152,46 @@ python -m pytest tests/test_dataset.py -v
 
 ---
 
+## Installation & Running the Application
+
+1. Clone or open the `customer-churn-prediction` project folder.
+2. Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+3. Run the Streamlit dashboard locally:
+
+```bash
+streamlit run app.py
+```
+
+4. Run the complete test suite:
+
+```bash
+python -m pytest -v
+```
+
+---
+
+## Dashboard Screenshots
+
+All UI screenshots are stored in `screenshots/`:
+
+- `screenshots/01_overview.png` — Executive Overview KPIs & Churn Split
+- `screenshots/02_prediction_result.png` — Customer Churn Prediction, Probability Gauge & Retention Recommendation
+- `screenshots/03_customer_analytics.png` — Interactive Customer Segment Analytics
+- `screenshots/04_model_performance.png` — Logistic Regression vs. Random Forest Evaluation & Curves
+- `screenshots/05_project_information.png` — Project Methodology & Synthetic Data Governance
+
+---
+
 ## Project Status
 
 - **Phase 1 – Project Setup & Environment Verification:** Complete.
-- **Phase 2 – Dataset Creation & Validation:** Complete (2,000 synthetic records generated, documented, visualized in Royal Luxe Analytics palette, and verified via `tests/test_dataset.py`).
-- **Phase 3+:** Pending approval.
+- **Phase 2 – Dataset Creation & Validation:** Complete (2,000 synthetic records generated and verified).
+- **Phase 3 – Data Preprocessing:** Complete (leak-free `ColumnTransformer` pipeline serialized to `models/preprocessor.pkl`).
+- **Phase 4 – Model Development & Training:** Complete (Logistic Regression selected as `models/best_model.pkl` with ROC-AUC `0.9106`, Recall `0.8154`).
+- **Phase 5 – Prediction Interface & Streamlit Dashboard:** Complete (interactive 5-page Royal Luxe Analytics dashboard, prediction validation suite, and screenshots).
+- **Phase 6+:** Pending approval.
